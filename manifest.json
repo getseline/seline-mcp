@@ -1,0 +1,115 @@
+{
+  "manifest_version": "0.3",
+  "name": "seline-analytics",
+  "display_name": "Seline Analytics",
+  "version": "1.0.4",
+  "description": "Query Seline analytics, visitors, funnels, and events from Claude Desktop.",
+  "long_description": "Connect Claude to your Seline workspace. Fetch traffic, revenue, funnels, visitor profiles, and custom events using your API key. All tools are read-only queries against the Seline API.",
+  "author": {
+    "name": "lo-ud",
+    "url": "https://github.com/lo-ud"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getseline/seline-mcp"
+  },
+  "homepage": "https://seline.com",
+  "documentation": "https://github.com/getseline/seline-mcp#readme",
+  "support": "https://github.com/getseline/seline-mcp/issues",
+  "license": "ISC",
+  "privacy_policies": ["https://seline.com/privacy"],
+  "keywords": ["analytics", "seline", "privacy", "visitors", "funnels"],
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {
+        "SELINE_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "seline_get_data",
+      "description": "Get unique visitors and page views over time"
+    },
+    {
+      "name": "seline_get_charges",
+      "description": "Get charges and revenue over time"
+    },
+    {
+      "name": "seline_get_visit_metrics",
+      "description": "Get visit quality metrics (duration, bounce rate)"
+    },
+    {
+      "name": "seline_get_custom_events",
+      "description": "Get aggregated custom and charge events"
+    },
+    {
+      "name": "seline_get_top_visitors",
+      "description": "Get top visitor dimensions (country, referrer, UTM, etc.)"
+    },
+    {
+      "name": "seline_get_exit_pages",
+      "description": "Get most common exit pages"
+    },
+    {
+      "name": "seline_get_property_values",
+      "description": "Get distinct values for an event property"
+    },
+    {
+      "name": "seline_get_field_keys",
+      "description": "Get custom field keys for an event"
+    },
+    {
+      "name": "seline_get_field_values",
+      "description": "Get values for a custom event field"
+    },
+    {
+      "name": "seline_get_events",
+      "description": "Get raw events with filtering and pagination"
+    },
+    {
+      "name": "seline_get_funnel",
+      "description": "Analyze a conversion funnel"
+    },
+    {
+      "name": "seline_get_visitor",
+      "description": "Find a visitor by shortId or visitorId"
+    },
+    {
+      "name": "seline_get_visitor_events",
+      "description": "Get all events for a visitor"
+    },
+    {
+      "name": "seline_get_visitor_insight",
+      "description": "Generate AI insights about a visitor"
+    },
+    {
+      "name": "seline_get_most_active_visitors",
+      "description": "Get most active visitors by event count"
+    },
+    {
+      "name": "seline_get_visitors",
+      "description": "Get a paginated list of visitors with filters"
+    }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Seline API Key",
+      "description": "From Seline Settings → Integrations (starts with sln_)",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.git/
+.mcpregistry_github_token
+.mcpregistry_registry_token
+CHANGELOG.md
+RELEASE.md
+server.json
+pnpm-lock.yaml
+.biome.json
+.changeset/

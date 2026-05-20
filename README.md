@@ -88,3 +88,13 @@ Visitors:
 - `seline_get_visitor_events` -> `POST /api/v1/visitor-events`
 - `seline_get_most_active_visitors` -> `POST /api/v1/most-active-visitors`
 - `seline_get_visitor_insight` -> `POST /api/v1/visitor-insight`
+
+## Privacy Policy
+
+This MCP server runs locally and sends requests only to the [Seline API](https://api.seline.com) using your API key.
+
+- **Data collected:** Your API key (stored locally in your MCP client) and analytics queries you run through the tools.
+- **Usage:** The API key authenticates read-only requests to your Seline workspace.
+- **Storage:** Seline stores analytics per [Seline Privacy Policy](https://seline.com/privacy).
+- **Third parties:** Requests go to Seline infrastructure only.
+- **Retention:** Governed by Seline account and privacy policy.

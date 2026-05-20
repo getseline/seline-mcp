@@ -165,10 +165,17 @@ const dateObj = z.object({
 });
 
 function getApiKey() {
-  const k = process.argv[2];
+  const k = process.argv[2] || process.env.SELINE_API_KEY;
   if (k) return k;
-  throw new Error("Missing Seline API key. Usage: seline-mcp <SELINE_API_KEY>");
+  throw new Error(
+    "Missing Seline API key. Pass as arg, set SELINE_API_KEY, or configure in Claude Desktop.",
+  );
 }
+
+const ro = (title) => ({
+  title,
+  annotations: { readOnlyHint: true },
+});
 
 async function post(path, body) {
   const k = getApiKey();
@@ -212,6 +219,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_data",
     {
+      ...ro("Get visitors and page views"),
       description:
         "Get unique visitors and page views over time with optional interval grouping, date filtering, and analytics filters (POST /api/v1/data).",
       inputSchema: dateObj.refine((v) => v.period || v.range, {
@@ -229,6 +237,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_charges",
     {
+      ...ro("Get charges and revenue"),
       description:
         "Get charges and revenue over time with optional interval grouping, date filtering, and analytics filters (POST /api/v1/charges).",
       inputSchema: dateObj.refine((v) => v.period || v.range, {
@@ -246,6 +255,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_visit_metrics",
     {
+      ...ro("Get visit metrics"),
       description:
         "Get visit quality metrics including visits, page views, average session duration, and bounce rate for the selected period and filters (POST /api/v1/visit-metrics).",
       inputSchema: dateObj.refine((v) => v.period || v.range, {
@@ -263,6 +273,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_custom_events",
     {
+      ...ro("Get custom events"),
       description:
         "Get aggregated custom events and charge events with pagination, optional search, type filtering, date range, and analytics filters (POST /api/v1/custom-events).",
       inputSchema: dateObj
@@ -319,6 +330,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_top_visitors",
     {
+      ...ro("Get top visitor dimensions"),
       description:
         "Get top visitor dimensions (country, browser, referrer, UTM, device, OS, etc.) with counts, pagination, and optional search (POST /api/v1/stats).",
       inputSchema: dateObj
@@ -356,6 +368,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_exit_pages",
     {
+      ...ro("Get exit pages"),
       description:
         "Get the most common exit pages from multi-page sessions (where users drop off). Excludes bounces to show where engaged users tend to leave (POST /api/v1/exit-pages).",
       inputSchema: dateObj
@@ -405,6 +418,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_property_values",
     {
+      ...ro("Get property values"),
       description:
         "Get distinct values for a specific event property with search and pagination. Can be used to find project pathnames, event names, referrers, UTMs, countries, etc. (POST /api/v1/property-values).",
       inputSchema: z.object({
@@ -438,6 +452,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_field_keys",
     {
+      ...ro("Get event field keys"),
       description:
         "Get all custom field keys and the top 100 used values for each, for a specific custom event. Useful for discovering what data is attached to an event (POST /api/v1/event-data).",
       inputSchema: z
@@ -476,6 +491,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_field_values",
     {
+      ...ro("Get event field values"),
       description:
         "Get possible values for a specific custom event field, with pagination and search. Use 'seline_get_event_data' first to discover available fields (POST /api/v1/field-values).",
       inputSchema: z
@@ -525,6 +541,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_events",
     {
+      ...ro("Get raw events"),
       description:
         "Get raw events with full filtering capabilities, event type filtering, pagination, search, and ordering. Useful for exporting transactions, computing average order value, or building custom reports (POST /api/v1/events).",
       inputSchema: dateObj
@@ -588,6 +605,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_funnel",
     {
+      ...ro("Get funnel analysis"),
       description:
         "Analyze a conversion funnel through multiple steps (pages or events). Calculates how well specific pages and events convert users through the defined flow and returns the trend vs the previous period (POST /api/v1/funnel).",
       inputSchema: z
@@ -645,6 +663,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_visitor",
     {
+      ...ro("Get visitor profile"),
       description:
         "Find a visitor by their shortId (Dashboard URL id) or internal visitorId (UUID). At least one of the two is required (POST /api/v1/visitor).",
       inputSchema: z
@@ -673,6 +692,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_visitor_events",
     {
+      ...ro("Get visitor events"),
       description:
         "Get all events for a specific visitor. Use after finding a visitor to analyze their behavior over time (POST /api/v1/visitor-events).",
       inputSchema: z.object({
@@ -718,6 +738,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_visitor_insight",
     {
+      ...ro("Get visitor insight"),
       description:
         "Generate AI-powered insights about a visitor's behavior based on their events. Returns a structured insight with main finding, details, bullet points, and recommendations (POST /api/v1/visitor-insight).",
       inputSchema: z.object({
@@ -743,6 +764,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_most_active_visitors",
     {
+      ...ro("Get most active visitors"),
       description:
         "Get the most active visitors ranked by event count within a given time period. Shows who has generated the most events (page views, custom events, etc.) during the date range (POST /api/v1/most-active-visitors).",
       inputSchema: dateObj
@@ -907,6 +929,7 @@ function registerTools(server) {
   server.registerTool(
     "seline_get_visitors",
     {
+      ...ro("List visitors"),
       description:
         "Get a paginated list of visitors with comprehensive filtering options. Use this to find specific visitors, analyze visitor segments, or pull visitor profiles by various criteria (POST /api/v1/visitors).",
       inputSchema: z.object({

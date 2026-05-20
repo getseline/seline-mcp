@@ -7,10 +7,12 @@
   "scripts": {
     "lint": "biome lint --write .",
     "format": "biome format --write .",
-    "publish": "pnpm publish --access public"
+    "publish": "pnpm publish --access public",
+    "mcpb:validate": "mcpb validate manifest.json",
+    "mcpb:pack": "mcpb pack . dist/seline-analytics.mcpb"
   },
   "keywords": [],
-  "author": "",
+  "author": "lo-ud",
   "license": "ISC",
   "main": "src/index.js",
   "bin": {

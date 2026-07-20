@@ -14,6 +14,13 @@
 
 Seline MCP runs over stdio and sends tool requests to the [Seline public API](https://seline.com/api/overview) using your API key (Settings → Integrations).
 
+You can use either:
+
+- A **project API token** — scoped to one project
+- An **account API token** — access to all projects on the account
+
+With an account token, use `seline_list_projects` to find a project, then pass `projectId` on analytics tools.
+
 ## Cursor setup
 
 ```json
@@ -57,6 +64,10 @@ If your Codex client uses `mcpServers` JSON config, add:
 Then restart Codex and confirm the `seline_*` tools appear.
 
 ## Tools
+
+Projects:
+
+- `seline_list_projects` -> `POST /api/v1/projects`
 
 Data over time:
 

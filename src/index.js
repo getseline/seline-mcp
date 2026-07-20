@@ -143,7 +143,15 @@ const filter = z
   )
   .optional();
 
+const projectId = z
+  .string()
+  .optional()
+  .describe(
+    "Project id. Required when using an account-wide API key. Call seline_list_projects first to discover available projects.",
+  );
+
 const dateObj = z.object({
+  projectId,
   period: z
     .enum(PERIOD)
     .optional()
@@ -216,6 +224,22 @@ function safeJson(text) {
 }
 
 function registerTools(server) {
+  server.registerTool(
+    "seline_list_projects",
+    {
+      ...ro("List projects"),
+      description:
+        "List projects accessible with the current API key (POST /api/v1/projects). With an account-wide key this returns all account projects. Use this to resolve a project name to its projectId before querying analytics.",
+      inputSchema: z.object({}),
+    },
+    async () => {
+      const res = await post("/api/v1/projects", {});
+      return {
+        content: [{ type: "text", text: JSON.stringify(res, null, 2) }],
+      };
+    },
+  );
+
   server.registerTool(
     "seline_get_data",
     {
@@ -422,6 +446,7 @@ function registerTools(server) {
       description:
         "Get distinct values for a specific event property with search and pagination. Can be used to find project pathnames, event names, referrers, UTMs, countries, etc. (POST /api/v1/property-values).",
       inputSchema: z.object({
+        projectId,
         property: z
           .enum(PROPERTIES)
           .describe("The event property to get distinct values for."),
@@ -457,6 +482,7 @@ function registerTools(server) {
         "Get all custom field keys and the top 100 used values for each, for a specific custom event. Useful for discovering what data is attached to an event (POST /api/v1/event-data).",
       inputSchema: z
         .object({
+          projectId,
           event: z.string().describe("Custom event name to analyze."),
           period: z
             .enum(PERIOD)
@@ -496,6 +522,7 @@ function registerTools(server) {
         "Get possible values for a specific custom event field, with pagination and search. Use 'seline_get_event_data' first to discover available fields (POST /api/v1/field-values).",
       inputSchema: z
         .object({
+          projectId,
           event: z.string().describe("Custom event name."),
           field: z.string().describe("Custom event field (data key)."),
           period: z
@@ -610,6 +637,7 @@ function registerTools(server) {
         "Analyze a conversion funnel through multiple steps (pages or events). Calculates how well specific pages and events convert users through the defined flow and returns the trend vs the previous period (POST /api/v1/funnel).",
       inputSchema: z
         .object({
+          projectId,
           period: z
             .enum(PERIOD)
             .optional()
@@ -668,6 +696,7 @@ function registerTools(server) {
         "Find a visitor by their shortId (Dashboard URL id) or internal visitorId (UUID). At least one of the two is required (POST /api/v1/visitor).",
       inputSchema: z
         .object({
+          projectId,
           shortId: z
             .string()
             .optional()
@@ -696,6 +725,7 @@ function registerTools(server) {
       description:
         "Get all events for a specific visitor. Use after finding a visitor to analyze their behavior over time (POST /api/v1/visitor-events).",
       inputSchema: z.object({
+        projectId,
         visitorId: z.string().describe("Visitor's internal id (UUID)."),
         period: z
           .enum(PERIOD)
@@ -742,6 +772,7 @@ function registerTools(server) {
       description:
         "Generate AI-powered insights about a visitor's behavior based on their events. Returns a structured insight with main finding, details, bullet points, and recommendations (POST /api/v1/visitor-insight).",
       inputSchema: z.object({
+        projectId,
         shortId: z
           .string()
           .describe("Visitor's shortId to generate insight for."),
@@ -933,6 +964,7 @@ function registerTools(server) {
       description:
         "Get a paginated list of visitors with comprehensive filtering options. Use this to find specific visitors, analyze visitor segments, or pull visitor profiles by various criteria (POST /api/v1/visitors).",
       inputSchema: z.object({
+        projectId,
         page: z
           .number()
           .int()

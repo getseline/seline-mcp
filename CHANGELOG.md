@@ -1,5 +1,11 @@
 # @seline-analytics/mcp
 
+## 1.0.5
+
+### Patch Changes
+
+- Add account-wide API keys
+
 ## 1.0.4
 
 ### Patch Changes

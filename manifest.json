@@ -52,8 +52,8 @@
       "description": "Get top visitor dimensions (country, referrer, UTM, etc.)"
     },
     {
-      "name": "seline_get_exit_pages",
-      "description": "Get most common exit pages"
+      "name": "seline_get_pages",
+      "description": "Get top, entry, or exit pages"
     },
     {
       "name": "seline_get_property_values",

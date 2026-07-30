@@ -77,9 +77,9 @@ Data over time:
 Counts and totals:
 
 - `seline_get_top_visitors` -> `POST /api/v1/stats`
+- `seline_get_pages` -> `POST /api/v1/pages`
 - `seline_get_visit_metrics` -> `POST /api/v1/visit-metrics`
 - `seline_get_custom_events` -> `POST /api/v1/custom-events`
-- `seline_get_exit_pages` -> `POST /api/v1/exit-pages`
 
 Events and properties:
 

@@ -1,5 +1,11 @@
 # @seline-analytics/mcp
 
+## 1.0.6
+
+### Patch Changes
+
+- Update pages endpoint
+
 ## 1.0.5
 
 ### Patch Changes

@@ -390,13 +390,18 @@ function registerTools(server) {
   );
 
   server.registerTool(
-    "seline_get_exit_pages",
+    "seline_get_pages",
     {
-      ...ro("Get exit pages"),
+      ...ro("Get pages"),
       description:
-        "Get the most common exit pages from multi-page sessions (where users drop off). Excludes bounces to show where engaged users tend to leave (POST /api/v1/exit-pages).",
+        "Get top, entry, or exit pages. Top pages are ranked by pageviews. Entry pages are where sessions start. Exit pages are from multi-page sessions (bounces excluded) where engaged users leave (POST /api/v1/pages).",
       inputSchema: dateObj
         .extend({
+          type: z
+            .enum(["top", "entry", "exit"])
+            .describe(
+              "Page type: top (most viewed), entry (landing/entry pages), or exit (exit pages from multi-page sessions).",
+            ),
           page: z
             .number()
             .int()
@@ -417,7 +422,7 @@ function registerTools(server) {
         }),
     },
     async (args) => {
-      const res = await post("/api/v1/exit-pages", args);
+      const res = await post("/api/v1/pages", args);
       return {
         content: [{ type: "text", text: JSON.stringify(res, null, 2) }],
       };
@@ -664,9 +669,9 @@ function registerTools(server) {
                     "Step name. Page path like '/blog/abc' (use * for wildcard, e.g. '/blog/*') or custom event name.",
                   ),
                 type: z
-                  .enum(["page-view", "custom"])
+                  .enum(["page-view", "entry-page", "custom"])
                   .describe(
-                    "Whether this step is a page view or a custom event.",
+                    "Whether this step is a page view, entry page (first pageview in a session), or a custom event.",
                   ),
               }),
             )

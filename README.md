@@ -12,9 +12,14 @@
 &nbsp;
 
 
-Seline MCP runs over stdio and sends tool requests to the [Seline public API](https://seline.com/api/overview) using your API key (Settings → Integrations).
+Seline MCP talks to the [Seline public API](https://seline.com/api/overview).
 
-You can use either:
+You can connect in two ways:
+
+- **Hosted** — `https://api.seline.com/mcp` (OAuth, for ChatGPT / Claude)
+- **Local stdio** — `npx @seline-analytics/mcp` with an API key (Cursor / Claude Code / Codex)
+
+For the local server you can use either:
 
 - A **project API token** — scoped to one project
 - An **account API token** — access to all projects on the account

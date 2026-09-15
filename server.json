@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.getseline/seline-mcp",
-  "description": "Local MCP server for Seline Analytics API",
+  "description": "MCP server for the Seline Analytics API",
   "repository": {
     "url": "https://github.com/getseline/seline-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.7",
   "title": "Seline",
   "websiteUrl": "https://seline.com",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@seline-analytics/mcp",
-      "version": "1.0.2",
+      "version": "1.0.6",
       "transport": {
         "type": "stdio"
       },
@@ -26,6 +26,12 @@
           "name": "YOUR_API_KEY"
         }
       ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.seline.com/mcp"
     }
   ]
 }

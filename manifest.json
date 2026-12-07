@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "seline-analytics",
   "display_name": "Seline Analytics",
-  "version": "1.0.4",
-  "description": "Query Seline analytics, visitors, funnels, and events from Claude Desktop.",
-  "long_description": "Connect Claude to your Seline workspace. Fetch traffic, revenue, funnels, visitor profiles, and custom events using your API key. All tools are read-only queries against the Seline API.",
+  "version": "1.1.0",
+  "description": "Query Seline analytics, visitors, funnels, and events, and set up Seline on new websites from Claude Desktop.",
+  "long_description": "Connect Claude to your Seline workspace. Fetch traffic, revenue, funnels, visitor profiles, and custom events using your API key. With an account API key, Claude can also create a project for a new website, link it to your Pro subscription, and install tracking. Creating a project is the only tool that writes; all others are read-only.",
   "author": {
     "name": "lo-ud",
     "url": "https://github.com/lo-ud"
@@ -31,6 +31,18 @@
     }
   },
   "tools": [
+    {
+      "name": "seline_get_guidance",
+      "description": "How to install Seline and use these tools"
+    },
+    {
+      "name": "seline_list_projects",
+      "description": "List projects accessible with the API key"
+    },
+    {
+      "name": "seline_create_project",
+      "description": "Create a project linked to a Pro project and get its token"
+    },
     {
       "name": "seline_get_data",
       "description": "Get unique visitors and page views over time"

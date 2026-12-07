@@ -26,6 +26,15 @@ For the local server you can use either:
 
 With an account token, use `seline_list_projects` to find a project, then pass `projectId` on analytics tools.
 
+## Setting up Seline with an agent
+
+Ask your agent to "add Seline analytics to this site". With an account token it will:
+
+1. Read `seline_get_guidance` to learn how Seline works.
+2. List your projects and ask which Pro project the new site should share a subscription with.
+3. Create the project with `seline_create_project` and get its token.
+4. Install the tracking script in your codebase with that token.
+
 ## Cursor setup
 
 ```json
@@ -70,9 +79,14 @@ Then restart Codex and confirm the `seline_*` tools appear.
 
 ## Tools
 
+Guidance:
+
+- `seline_get_guidance` -> `POST /api/v1/guidance`
+
 Projects:
 
 - `seline_list_projects` -> `POST /api/v1/projects`
+- `seline_create_project` -> `POST /api/v1/projects/create` (account token only, links to a Pro project)
 
 Data over time:
 
@@ -110,7 +124,7 @@ Visitors:
 This MCP server runs locally and sends requests only to the [Seline API](https://api.seline.com) using your API key.
 
 - **Data collected:** Your API key (stored locally in your MCP client) and analytics queries you run through the tools.
-- **Usage:** The API key authenticates read-only requests to your Seline workspace.
+- **Usage:** The API key authenticates requests to your Seline workspace. All tools are read-only except `seline_create_project`, which creates a new project.
 - **Storage:** Seline stores analytics per [Seline Privacy Policy](https://seline.com/privacy).
 - **Third parties:** Requests go to Seline infrastructure only.
 - **Retention:** Governed by Seline account and privacy policy.

@@ -206,7 +206,7 @@ async function post(path, body) {
   const data = text ? safeJson(text) : null;
   if (!res.ok) {
     throw new Error(
-      `Selene API error ${res.status}: ${
+      `Seline API error ${res.status}: ${
         typeof data === "string" ? data : JSON.stringify(data)
       }`,
     );
@@ -225,15 +225,72 @@ function safeJson(text) {
 
 function registerTools(server) {
   server.registerTool(
+    "seline_get_guidance",
+    {
+      ...ro("Get guidance"),
+      description:
+        "How to use Seline and this MCP: installing tracking on a website, custom events, users, revenue, creating and linking projects, and querying analytics. Read this first.",
+      inputSchema: z.object({}),
+    },
+    async () => {
+      const res = await post("/api/v1/guidance", {});
+      return { content: [{ type: "text", text: res }] };
+    },
+  );
+
+  server.registerTool(
     "seline_list_projects",
     {
       ...ro("List projects"),
       description:
-        "List projects accessible with the current API key (POST /api/v1/projects). With an account-wide key this returns all account projects. Use this to resolve a project name to its projectId before querying analytics.",
+        "List projects accessible with the current API key (POST /api/v1/projects). With an account-wide key this returns all account projects. Returns id, name, domain, pro (has an active subscription), and linkedProjectId. Use this to resolve a project name to its projectId before querying analytics.",
       inputSchema: z.object({}),
     },
     async () => {
       const res = await post("/api/v1/projects", {});
+      return {
+        content: [{ type: "text", text: JSON.stringify(res, null, 2) }],
+      };
+    },
+  );
+
+  server.registerTool(
+    "seline_create_project",
+    {
+      title: "Create project",
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+      },
+      description:
+        "Create a Seline project for a new website and link it to an existing Pro project so it shares that subscription (POST /api/v1/projects/create). Requires an account-wide API key. Before calling: call seline_list_projects, show the user the projects with pro: true, and ask which one to link to. Never choose for the user. If none are Pro, tell the user to start a plan at https://app.seline.com instead. Returns the project token and script tag; then install tracking as described in seline_get_guidance.",
+      inputSchema: z.object({
+        name: z.string().min(1).max(30).describe("Project name, e.g. 'Acme'."),
+        domain: z
+          .string()
+          .min(1)
+          .max(100)
+          .describe(
+            "Website hostname without protocol or path, e.g. 'acme.com'.",
+          ),
+        timezone: z
+          .string()
+          .max(40)
+          .optional()
+          .describe(
+            "IANA timezone for charts and ranges, e.g. 'Europe/Berlin'. Defaults to UTC.",
+          ),
+        linkedProjectId: z
+          .string()
+          .min(1)
+          .describe(
+            "Id of the Pro project (pro: true in the projects list) whose subscription the new project will share. Must be chosen by the user.",
+          ),
+      }),
+    },
+    async (args) => {
+      const res = await post("/api/v1/projects/create", args);
       return {
         content: [{ type: "text", text: JSON.stringify(res, null, 2) }],
       };
@@ -1006,10 +1063,16 @@ function registerTools(server) {
 }
 
 function createMcp() {
-  const server = new McpServer({
-    name: "seline-analytics-mcp",
-    version: "1.0.0",
-  });
+  const server = new McpServer(
+    {
+      name: "seline-analytics-mcp",
+      version: "1.0.0",
+    },
+    {
+      instructions:
+        "Seline analytics. Call seline_get_guidance before installing Seline, creating projects, or querying analytics. Call seline_list_projects to get a projectId, then pass projectId on other tools. seline_create_project is the only tool that writes; always ask the user which Pro project to link to before calling it.",
+    },
+  );
   registerTools(server);
   return server;
 }

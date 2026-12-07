@@ -1,5 +1,11 @@
 # @seline-analytics/mcp
 
+## 1.1.0
+
+### Minor Changes
+
+- Add `seline_get_guidance` and `seline_create_project` tools
+
 ## 1.0.6
 
 ### Patch Changes
